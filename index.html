@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChronosLoc · Live occupancy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap line"><strong><svg width="35" height="36" viewBox="0 0 36 36" fill="none" stroke="#00887f" stroke-linejoin="round" stroke-width="3"><path fill="#00a896" stroke="#00a896" d="M3 11 18 3 33 11 18 19Z"/><path d="m3 17 15 8 15-8M3 23l15 8 15-8"/></svg>Chronos<span>Loc</span></strong><nav><i data-icon="building"></i>C Building <b>›</b> Floor 2 <b>›</b> E Block</nav>
+<label id="scenario"><i data-icon="flask"></i><select id="mode" aria-label="Demo scenario"><option value="normal">Demo mode</option><option value="stale">Stale data</option><option value="offline">S6 offline</option><option value="gateway">Gateway offline</option><option value="error">Service outage</option></select>⌄</label></div></header>
+<main class="wrap">
+<div class="line title"><h1>Live occupancy</h1><div class="line time"><em></em><span id="updated">Connecting…</span><button id="refresh" aria-label="Refresh now" title="Refresh now" data-icon="refresh"></button></div></div>
+<div id="alerts" role="alert"></div>
+<div class="layout">
+<section id="floor">
+<div class="line bar"><h2><i data-icon="map"></i>Floor plan</h2><div class="line controls"><label><input type="checkbox" checked id="sensors">Sensing Modules</label><label><input type="checkbox" id="devices">Simulated Device Estimates</label></div></div>
+<div class="canvas"><div id="scroll"><svg id="plan" viewBox="0 0 900 620" aria-label="C Building second floor E Block"></svg></div>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit" aria-label="Reset zoom" data-icon="fit"></button></div></div>
+<footer><div class="legend"><span class="low">Low &lt;30%</span><span class="medium">Medium 30–70%</span><span class="high">High &gt;70%</span><span class="stale">Stale</span><span class="neutral">Not monitored</span></div>
+<div class="notes"><span id="sensorNote">Provisional ESP32 positions</span><span id="deviceNote" hidden>Synthetic demo positions only</span></div></footer>
+</section>
+<section id="side"></section></div></main>
+<script src="config.js"></script><script src="app.js"></script></body></html>
